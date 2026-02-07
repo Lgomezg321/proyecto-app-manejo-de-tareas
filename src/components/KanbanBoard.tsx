@@ -110,22 +110,22 @@ export function KanbanBoard() {
         <div className="min-h-screen bg-[#0A0A0F]">
             {/* Header */}
             <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#0A0A0F]/80 border-b border-white/5">
-                <div className="max-w-7xl mx-auto px-6 py-4">
+                <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 md:py-4">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl">
-                                <Sparkles className="w-5 h-5 text-white" />
+                        <div className="flex items-center gap-2 md:gap-3">
+                            <div className="p-1.5 md:p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg md:rounded-xl">
+                                <Sparkles className="w-4 h-4 md:w-5 md:h-5 text-white" />
                             </div>
                             <div>
-                                <h1 className="text-xl font-bold bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+                                <h1 className="text-lg md:text-xl font-bold bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
                                     VibeFlow
                                 </h1>
-                                <p className="text-xs text-zinc-500">Kanban Board</p>
+                                <p className="text-[10px] md:text-xs text-zinc-500">Kanban Board</p>
                             </div>
                         </div>
 
                         {/* Status Badge */}
-                        <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium
+                        <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium
               ${isSupabaseConfigured
                                 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                                 : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
@@ -139,7 +139,7 @@ export function KanbanBoard() {
                             ) : (
                                 <>
                                     <AlertCircle className="w-3.5 h-3.5" />
-                                    Modo Demo (sin persistencia)
+                                    Modo Demo
                                 </>
                             )}
                         </div>
@@ -149,7 +149,7 @@ export function KanbanBoard() {
 
             {/* Error Banner */}
             {error && (
-                <div className="max-w-7xl mx-auto px-6 py-3">
+                <div className="max-w-7xl mx-auto px-4 md:px-6 py-3">
                     <div className="flex items-center gap-3 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
                         <AlertCircle className="w-4 h-4" />
                         {error}
@@ -158,7 +158,7 @@ export function KanbanBoard() {
             )}
 
             {/* Kanban Board */}
-            <main className="max-w-7xl mx-auto px-6 py-8">
+            <main className="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-8 pb-24 md:pb-8">
                 <DndContext
                     sensors={sensors}
                     collisionDetection={closestCorners}
@@ -166,7 +166,7 @@ export function KanbanBoard() {
                     onDragOver={handleDragOver}
                     onDragEnd={handleDragEnd}
                 >
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
                         {COLUMNS.map((column) => (
                             <KanbanColumn
                                 key={column.id}

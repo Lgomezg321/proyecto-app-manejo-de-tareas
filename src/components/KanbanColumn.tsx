@@ -21,7 +21,7 @@ export function KanbanColumn({ column, tasks, onAddTask, onDeleteTask }: KanbanC
     return (
         <div
             className={`
-        flex flex-col h-full min-h-[500px]
+        flex flex-col h-full min-h-[300px] md:min-h-[500px]
         bg-white/[0.02] backdrop-blur-xl
         border border-white/10 rounded-2xl
         transition-all duration-300
